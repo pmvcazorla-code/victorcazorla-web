@@ -2,6 +2,43 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ObfuscatedEmail from "../../../components/ObfuscatedEmail.astro";
 import { navItems } from "../../../data/i18n";
+
+// Artículo de Análisis ya publicado (DOI estable). Título en español en
+// las 4 versiones de idioma: es el título real de la publicación.
+const analisisArticleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline:
+    "Lógica normativa y tensiones implícitas en códigos deontológicos: formalización mediante lógica deóntica estándar y lógica input/output",
+  author: {
+    "@type": "Person",
+    name: "Víctor Cazorla Fernández",
+    url: "https://victorcazorla.com",
+  },
+  datePublished: "2026",
+  isPartOf: {
+    "@type": "PublicationIssue",
+    issueNumber: "2",
+    isPartOf: {
+      "@type": "PublicationVolume",
+      volumeNumber: "13",
+      isPartOf: {
+        "@type": "Periodical",
+        name: "Análisis. Revista de investigación filosófica",
+      },
+    },
+  },
+  pageStart: "175",
+  pageEnd: "196",
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "DOI",
+    value: "10.26754/ojs_arif/a.rif.2026213025",
+  },
+  sameAs: "https://doi.org/10.26754/ojs_arif/a.rif.2026213025",
+  url: "https://papiro.unizar.es/ojs/index.php/analisis/article/view/13025",
+  inLanguage: "es",
+};
 ---
 
 <BaseLayout
@@ -71,14 +108,17 @@ import { navItems } from "../../../data/i18n";
 
       <div class="publication-item">
         <p class="publication-item__title">
-          <strong>Normative logic and implicit tensions in deontological codes: formalization through standard deontic logic and input/output logic.</strong>
+          <a href="https://doi.org/10.26754/ojs_arif/a.rif.2026213025" target="_blank" rel="noopener noreferrer">
+            <strong>Normative logic and implicit tensions in deontological codes: formalization through standard deontic logic and input/output logic.</strong>
+          </a>
         </p>
         <p class="publication-item__meta">
-          Cazorla Fernández, V. (in press). <em>Análisis. Journal of philosophical research</em>, 13(2).
+          Cazorla Fernández, V. (2026). <em>Análisis. Journal of philosophical research</em>, 13(2), 175–196. <a href="https://doi.org/10.26754/ojs_arif/a.rif.2026213025" target="_blank" rel="noopener noreferrer">doi.org/10.26754/ojs_arif/a.rif.2026213025</a>
         </p>
         <p class="publication-item__summary">
           Professional codes of conduct generate conflicts when valid obligations turn out to be incompatible under certain circumstances. This article formalises those normative conflicts using standard deontic logic to identify their structure, and input/output logic to model how different contexts activate different obligations and resolve the tensions without altering the code itself. The choice of logical formalism has direct consequences for which tensions become visible and which resolution mechanisms are available to manage them.
         </p>
+        <script type="application/ld+json" set:html={JSON.stringify(analisisArticleJsonLd)} />
       </div>
 
       <div
