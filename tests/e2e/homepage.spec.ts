@@ -49,3 +49,14 @@ test.describe("Home page", () => {
     expect(hasBreadcrumb).toBe(false);
   });
 });
+
+test.describe("portada con un navegador en inglés", () => {
+  test.use({ locale: "en-US" });
+
+  test("no redirige: / se sirve en español, también para los rastreadores", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    expect(new URL(page.url()).pathname).toBe("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  });
+});

@@ -40,13 +40,13 @@ export type RouteDef = {
 export const routes: RouteDef[] = [
   {
     key: "home",
-    lastmod: "2026-08-25",
+    lastmod: "2026-12-21",
     slugs: { es: "/", en: "/en/", fr: "/fr/", ca: "/ca/" },
     labels: { es: "Inicio", en: "Home", fr: "Accueil", ca: "Inici" },
   },
   {
     key: "it",
-    lastmod: "2026-08-25",
+    lastmod: "2026-10-03",
     slugs: { es: "/it/", en: "/en/it/", fr: "/fr/it/", ca: "/ca/it/" },
     labels: {
       es: "Dirección y Gobernanza de IT",
@@ -73,7 +73,7 @@ export const routes: RouteDef[] = [
   },
   {
     key: "ethics",
-    lastmod: "2026-08-25",
+    lastmod: "2026-12-19",
     slugs: {
       es: "/deontologia/",
       en: "/en/ethics/",
@@ -89,7 +89,7 @@ export const routes: RouteDef[] = [
   },
   {
     key: "education",
-    lastmod: "2026-09-09",
+    lastmod: "2026-10-14",
     slugs: { es: "/formacion/", en: "/en/education/", fr: "/fr/formation/", ca: "/ca/formacio/" },
     labels: {
       es: "Formación",
@@ -100,7 +100,7 @@ export const routes: RouteDef[] = [
   },
   {
     key: "legal",
-    lastmod: "2026-08-30",
+    lastmod: "2026-12-21",
     hideFromNav: true,
     slugs: { es: "/legal/", en: "/en/legal/", fr: "/fr/legal/", ca: "/ca/legal/" },
     labels: {
@@ -112,7 +112,7 @@ export const routes: RouteDef[] = [
   },
   {
     key: "contact",
-    lastmod: "2026-08-25",
+    lastmod: "2026-12-21",
     slugs: { es: "/contacto/", en: "/en/contact/", fr: "/fr/contact/", ca: "/ca/contacte/" },
     labels: {
       es: "Contacto",

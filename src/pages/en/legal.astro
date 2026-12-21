@@ -1,4 +1,5 @@
 ---
+import ObfuscatedEmail from "../../components/ObfuscatedEmail.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { navItems } from "../../data/i18n";
 
@@ -53,6 +54,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
+  image="/images/og/home.png"
+  imageAlt="Víctor Cazorla Fernández"
   title="Legal Information & Accessibility | Victor Cazorla"
   description="Accessibility statement, privacy policy (GDPR) and legal notice for victorcazorla.com"
   lang="en"
@@ -135,7 +138,7 @@ const jsonLd = {
         <h3>Reporting issues</h3>
         <p>
           Accessibility issues can be reported to{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, indicating
+          <ObfuscatedEmail address={contactEmail} />, indicating
           the page and the problem found. Resolution commitment: 72 hours
           from receipt of the report.
         </p>
@@ -149,7 +152,7 @@ const jsonLd = {
 
         <p>
           Data controller: Víctor Cazorla Fernández —{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
 
         <h3>Data processed</h3>
@@ -203,7 +206,7 @@ const jsonLd = {
         <p>
           Right of access, rectification, erasure and portability,
           exercisable by request to{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
         <p>
           Complaints to the Spanish Data Protection Agency (AEPD):{" "}
@@ -241,7 +244,7 @@ const jsonLd = {
       <div class="page-note">
         <p>
           Any other enquiry: <a href="/en/">home page</a> or{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
       </div>
     </article>

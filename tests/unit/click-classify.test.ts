@@ -40,7 +40,7 @@ describe("classify", () => {
   });
 
   it("flags known professional-network domains", () => {
-    expect(classify("https://www.linkedin.com/in/victorcazorla-f/", HOST, BASE)).toEqual({
+    expect(classify("https://www.linkedin.com/in/victor-cazorla-fernandez/", HOST, BASE)).toEqual({
       type: "outbound",
       hostname: "www.linkedin.com",
       professional: true,

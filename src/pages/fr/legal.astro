@@ -1,4 +1,5 @@
 ---
+import ObfuscatedEmail from "../../components/ObfuscatedEmail.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { navItems } from "../../data/i18n";
 
@@ -53,6 +54,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
+  image="/images/og/home.png"
+  imageAlt="Víctor Cazorla Fernández"
   title="Informations légales et accessibilité | Victor Cazorla"
   description="Déclaration d'accessibilité, politique de confidentialité (RGPD) et mentions légales de victorcazorla.com"
   lang="fr"
@@ -137,7 +140,7 @@ const jsonLd = {
         <h3>Signaler un problème</h3>
         <p>
           Les problèmes d'accessibilité peuvent être signalés à{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, en
+          <ObfuscatedEmail address={contactEmail} />, en
           indiquant la page et le problème constaté. Engagement de
           résolution : 72 heures à compter de la réception du signalement.
         </p>
@@ -151,7 +154,7 @@ const jsonLd = {
 
         <p>
           Responsable du traitement : Víctor Cazorla Fernández —{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
 
         <h3>Données traitées</h3>
@@ -212,7 +215,7 @@ const jsonLd = {
         <p>
           Droit d'accès, de rectification, d'effacement et de portabilité,
           exerçables par demande à{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
         <p>
           Réclamations auprès de l'Agence espagnole de protection des
@@ -254,7 +257,7 @@ const jsonLd = {
       <div class="page-note">
         <p>
           Pour toute autre question : <a href="/fr/">page d'accueil</a> ou{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
       </div>
     </article>

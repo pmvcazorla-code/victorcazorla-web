@@ -141,7 +141,7 @@ const personJsonLd = JSON.stringify({
   ],
   knowsLanguage: ["es", "en", "fr", "ca"],
   sameAs: [
-    "https://www.linkedin.com/in/victorcazorla-f/",
+    "https://www.linkedin.com/in/victor-cazorla-fernandez/",
     "https://orcid.org/0009-0009-7976-9691",
     "https://www.credly.com/users/victor-cazorla-fernandez/badges",
     "https://scholar.google.com/citations?view_op=list_works&hl=es&hl=es&user=2-WDnroAAAAJ",
@@ -205,10 +205,6 @@ const breadcrumbJsonLd = !matchedRoute || isHome
          pulsar «Aceptar». No se activa en local ni en *.pages.dev.
          Módulo externo (no inline) por la CSP de public/_headers. -->
     <script is:inline type="module" src="/scripts/gtag-init.js"></script>
-    <!-- Se coloca lo antes posible para minimizar el parpadeo en
-         visitantes que van a ser redirigidos a su idioma. Archivo
-         externo (no inline) por la CSP de public/_headers. -->
-    <script is:inline src="/scripts/lang-redirect.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : null}

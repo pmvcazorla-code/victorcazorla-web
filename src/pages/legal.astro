@@ -1,4 +1,5 @@
 ---
+import ObfuscatedEmail from "../components/ObfuscatedEmail.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { navItems } from "../data/i18n";
 
@@ -53,6 +54,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
+  image="/images/og/home.png"
+  imageAlt="Víctor Cazorla Fernández"
   title="Información Legal y Accesibilidad | Victor Cazorla"
   description="Declaración de accesibilidad, política de privacidad (RGPD) y aviso legal de victorcazorla.com"
   lang="es"
@@ -135,7 +138,7 @@ const jsonLd = {
         <h3>Reporte de incidencias</h3>
         <p>
           Las incidencias de accesibilidad se comunican a{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, indicando la
+          <ObfuscatedEmail address={contactEmail} />, indicando la
           página y el problema detectado. Compromiso de resolución: 72 horas
           desde la recepción del aviso.
         </p>
@@ -149,7 +152,7 @@ const jsonLd = {
 
         <p>
           Responsable del tratamiento: Víctor Cazorla Fernández —{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
 
         <h3>Datos tratados</h3>
@@ -206,7 +209,7 @@ const jsonLd = {
         <p>
           Derecho de acceso, rectificación, supresión y portabilidad,
           ejercitables mediante solicitud a{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
         <p>
           Reclamaciones ante la Agencia Española de Protección de Datos:{" "}
@@ -245,7 +248,7 @@ const jsonLd = {
       <div class="page-note">
         <p>
           Cualquier otra consulta: <a href="/">página de inicio</a> o{" "}
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          <ObfuscatedEmail address={contactEmail} />.
         </p>
       </div>
     </article>
