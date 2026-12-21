@@ -41,7 +41,7 @@ function trackLinkClicks() {
         page_location: window.location.href,
       });
     } else if (info.type === "outbound") {
-      send("click", {
+      send("outbound_click", {
         link_url: href,
         link_domain: info.hostname,
         link_text: linkText,
