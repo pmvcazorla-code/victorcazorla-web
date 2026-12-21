@@ -70,15 +70,14 @@ const skipLinkLabel: Record<"es" | "en" | "fr" | "ca", string> = {
   ca: "Saltar al contingut",
 };
 
-// Mismas frases que ya se usan como meta description en cada home
-// localizada (src/pages/{en,fr,ca}/index.astro), reutilizadas aquí para
-// que el subtítulo visible del cabecero coincida con el idioma de la
-// página en vez de mostrarse siempre en español.
+// Subtítulo visible del cabecero, traducido para que coincida con el
+// idioma de la página. "Ciencias ambientales", no "gestión ambiental":
+// Víctor es científico ambiental, no gestor ambiental.
 const headerSubtitle: Record<"es" | "en" | "fr" | "ca", string> = {
   es: "Dirección IT · Ciencias Ambientales · Ética profesional",
-  en: "IT management · Environmental management · Professional ethics",
-  fr: "Gestion des TI · Gestion environnementale · Éthique professionnelle",
-  ca: "Direcció IT · Gestió Ambiental · Ètica professional",
+  en: "IT management · Environmental science · Professional ethics",
+  fr: "Gestion des TI · Sciences de l'environnement · Éthique professionnelle",
+  ca: "Direcció IT · Ciències Ambientals · Ètica professional",
 };
 
 const isActiveHref = (href: string) => stripSlash(currentPath) === stripSlash(href);
@@ -213,17 +212,22 @@ const breadcrumbJsonLd = !matchedRoute || isHome
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={localeMap[lang]} />
     <meta property="og:url" content={fullUrl(currentPath)} />
-    <link rel="canonical" href={fullUrl(currentPath)} />
+    {noindex ? null : <link rel="canonical" href={fullUrl(currentPath)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#070b14" />
-    <link rel="alternate" hreflang="es" href={fullUrl(currentRoute.slugs.es)} />
-    <link rel="alternate" hreflang="en" href={fullUrl(currentRoute.slugs.en)} />
-    <link rel="alternate" hreflang="fr" href={fullUrl(currentRoute.slugs.fr)} />
-    <link rel="alternate" hreflang="ca" href={fullUrl(currentRoute.slugs.ca)} />
-    <link rel="alternate" hreflang="x-default" href={fullUrl(currentRoute.slugs.es)} />
+    {/* Una página noindex (404) no declara canonical ni alternativas. */}
+    {noindex ? null : (
+      <>
+        <link rel="alternate" hreflang="es" href={fullUrl(currentRoute.slugs.es)} />
+        <link rel="alternate" hreflang="en" href={fullUrl(currentRoute.slugs.en)} />
+        <link rel="alternate" hreflang="fr" href={fullUrl(currentRoute.slugs.fr)} />
+        <link rel="alternate" hreflang="ca" href={fullUrl(currentRoute.slugs.ca)} />
+        <link rel="alternate" hreflang="x-default" href={fullUrl(currentRoute.slugs.es)} />
+      </>
+    )}
     {image ? <meta property="og:image" content={fullUrl(image)} /> : null}
     {image ? <meta property="og:image:type" content="image/png" /> : null}
     {image ? <meta property="og:image:width" content="1200" /> : null}

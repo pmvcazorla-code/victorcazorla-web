@@ -1,0 +1,6 @@
+# Política de divulgación responsable de victorcazorla.com
+# Si encuentras una vulnerabilidad, escribe a través del formulario de contacto.
+Contact: https://victorcazorla.com/contacto/
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, ca, en, fr
+Canonical: https://victorcazorla.com/.well-known/security.txt
