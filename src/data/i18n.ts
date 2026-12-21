@@ -364,7 +364,7 @@ export const consentCopy: Record<"es" | "en" | "fr" | "ca", ConsentCopy> = {
   es: {
     regionLabel: "Aviso de cookies",
     title: "Cookies",
-    body: "Uso Google Analytics para medir las visitas de forma agregada. No se activa ni instala ninguna cookie hasta que lo aceptas.",
+    body: "Uso Google Analytics para saber, de forma agregada, qué contenidos se consultan y así mejorar la web. No se activa ni instala ninguna cookie hasta que lo aceptas, y puedes rechazarlo sin que cambie nada en tu visita.",
     learnMore: "Más información",
     accept: "Aceptar",
     reject: "Rechazar",
@@ -372,7 +372,7 @@ export const consentCopy: Record<"es" | "en" | "fr" | "ca", ConsentCopy> = {
   en: {
     regionLabel: "Cookie notice",
     title: "Cookies",
-    body: "I use Google Analytics to measure visits in aggregate. Nothing runs and no cookie is set until you accept.",
+    body: "I use Google Analytics to see, in aggregate, which content people read so I can improve the site. Nothing runs and no cookie is set until you accept, and rejecting changes nothing about your visit.",
     learnMore: "Learn more",
     accept: "Accept",
     reject: "Reject",
@@ -380,7 +380,7 @@ export const consentCopy: Record<"es" | "en" | "fr" | "ca", ConsentCopy> = {
   fr: {
     regionLabel: "Avis relatif aux cookies",
     title: "Cookies",
-    body: "J'utilise Google Analytics pour mesurer les visites de façon agrégée. Rien ne se charge et aucun cookie n'est déposé tant que vous n'acceptez pas.",
+    body: "J'utilise Google Analytics pour savoir, de façon agrégée, quels contenus sont consultés afin d'améliorer le site. Rien ne se charge et aucun cookie n'est déposé tant que vous n'acceptez pas, et refuser ne change rien à votre visite.",
     learnMore: "En savoir plus",
     accept: "Accepter",
     reject: "Refuser",
@@ -388,7 +388,7 @@ export const consentCopy: Record<"es" | "en" | "fr" | "ca", ConsentCopy> = {
   ca: {
     regionLabel: "Avís de galetes",
     title: "Galetes",
-    body: "Faig servir Google Analytics per mesurar les visites de manera agregada. No s'activa res ni s'instal·la cap galeta fins que ho acceptes.",
+    body: "Faig servir Google Analytics per saber, de manera agregada, quins continguts es consulten i així millorar el web. No s'activa res ni s'instal·la cap galeta fins que ho acceptes, i pots rebutjar-ho sense que canviï res de la teva visita.",
     learnMore: "Més informació",
     accept: "Accepta",
     reject: "Rebutja",

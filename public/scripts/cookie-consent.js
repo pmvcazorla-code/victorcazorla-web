@@ -16,7 +16,9 @@
 import { isLocalHost } from "./lib/production-host.js";
 import { readConsent, writeConsent } from "./lib/consent-store.js";
 
-const SHOW_DELAY_MS = 2500;
+// Medio segundo: lo justo para no competir con el primer pintado de la
+// página. Antes eran 2,5 s y muchos visitantes se iban sin llegar a verlo.
+const SHOW_DELAY_MS = 500;
 
 function init() {
   const forced = new URLSearchParams(window.location.search).has("cookie-consent");
