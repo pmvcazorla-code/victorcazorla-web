@@ -1,0 +1,212 @@
+---
+// Tarjeta de novedad con aire de revista/periódico para la sección
+// "Novedades" de las portadas. Enlaza siempre al DOI (página de la
+// revista), nunca a un PDF.
+type Lang = "es" | "en" | "fr" | "ca";
+
+type Props = {
+  lang: Lang;
+  doi: string;
+  title: string;
+  /** Idioma del título del artículo (puede no coincidir con el de la página). */
+  titleLang: string;
+  journal: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  year: string;
+  authors: string;
+  peerReviewed?: boolean;
+};
+
+const { lang, doi, title, titleLang, journal, volume, issue, pages, year, authors, peerReviewed = true } =
+  Astro.props as Props;
+
+const copy: Record<Lang, { kicker: string; peer: string; vol: string; num: string; cta: string }> = {
+  es: { kicker: "Nuevo artículo", peer: "Revisión por pares", vol: "Vol.", num: "núm.", cta: "Leer en la revista" },
+  ca: { kicker: "Nou article", peer: "Revisió per parells", vol: "Vol.", num: "núm.", cta: "Llegeix-lo a la revista" },
+  en: { kicker: "New article", peer: "Peer-reviewed", vol: "Vol.", num: "no.", cta: "Read in the journal" },
+  fr: { kicker: "Nouvel article", peer: "Évalué par les pairs", vol: "Vol.", num: "n°", cta: "Lire dans la revue" },
+};
+const t = copy[lang];
+const doiUrl = `https://doi.org/${doi}`;
+const pageLang = lang === titleLang ? undefined : titleLang;
+---
+
+<article class="news-card">
+  <div class="news-card__masthead">
+    <span class="news-card__kicker">{t.kicker}</span>
+    <span class="news-card__year">{year}</span>
+  </div>
+
+  <p class="news-card__journal">
+    <span lang={titleLang}>{journal}</span>
+    <span aria-hidden="true"> · </span>
+    {t.vol} {volume}, {t.num} {issue}
+  </p>
+
+  <h3 class="news-card__title" lang={pageLang}>
+    <a href={doiUrl} target="_blank" rel="noopener noreferrer">{title}</a>
+  </h3>
+
+  <p class="news-card__cite">
+    {authors} ({year}). <em lang={titleLang}>{journal}</em>, {volume}({issue}), {pages}.
+    <span class="news-card__doi">{doiUrl}</span>
+  </p>
+
+  <div class="news-card__footer">
+    {peerReviewed ? <span class="news-card__badge">{t.peer}</span> : null}
+    <a class="news-card__cta" href={doiUrl} target="_blank" rel="noopener noreferrer">
+      {t.cta}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<style>
+  .news-card {
+    --news-gold: #d4af37;
+    position: relative;
+    max-width: 46rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    background:
+      linear-gradient(160deg, rgba(212, 175, 55, 0.07), rgba(143, 179, 255, 0.04) 55%, rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Cabecera tipo periódico: doble filete dorado. */
+  .news-card__masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px double var(--news-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .news-card__kicker {
+    color: var(--news-gold);
+  }
+  .news-card__year {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .news-card__journal {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .news-card__title {
+    margin: 0 0 1rem;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .news-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    background-image: linear-gradient(var(--news-gold), var(--news-gold));
+    background-size: 0 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .news-card__title a:hover,
+  .news-card__title a:focus-visible {
+    background-size: 100% 2px;
+  }
+  .news-card__title a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .news-card__cite {
+    margin: 0 0 1.2rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .news-card__doi {
+    display: block;
+    margin-top: 0.15rem;
+    word-break: break-all;
+    color: var(--color-muted);
+  }
+
+  .news-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .news-card__badge {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--news-gold);
+  }
+  .news-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: #06122b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .news-card__cta svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .news-card__cta:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .news-card__cta:hover {
+      background: #a8c4ff;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .news-card {
+      padding: 1.1rem 1.1rem 1.2rem;
+    }
+    .news-card__cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-card__title a {
+      transition: none;
+    }
+  }
+</style>

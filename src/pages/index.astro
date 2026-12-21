@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ObfuscatedEmail from "../components/ObfuscatedEmail.astro";
 import ChatWidget from "../components/ChatWidget.astro";
+import NewsCard from "../components/NewsCard.astro";
 import ProfileLink from "../components/ProfileLink.astro";
 import { navItems } from "../data/i18n";
 
@@ -70,30 +71,29 @@ const description = "Científico ambiental, investigador predoctoral en filosof�
         lead="Colabora conmigo en la red global de investigadores."
       />
     </div>
-
-    <p class="contact-line">
-      ¿Quieres ponerte en contacto? Escribe a <ObfuscatedEmail address="contacto@victorcazorla.com" />.
-    </p>
-
   </section>
 
   <section id="novedades">
     <h2>Novedades</h2>
 
-    <h3 class="section-heading-sm">Últimas publicaciones científicas</h3>
-
-    <div class="publication-item">
-      <p class="publication-item__title">
-        <a href="https://doi.org/10.26754/ojs_arif/a.rif.2026213025" target="_blank" rel="noopener noreferrer">
-          <strong>Lógica normativa y tensiones implícitas en códigos deontológicos: formalización mediante lógica deóntica estándar y lógica input/output.</strong>
-        </a>
-      </p>
-      <p class="publication-item__meta">
-        Cazorla Fernández, V. (2026). <em lang="es">Análisis. Revista de investigación filosófica</em>, 13(2), 175–196. <a href="https://doi.org/10.26754/ojs_arif/a.rif.2026213025" target="_blank" rel="noopener noreferrer">doi.org/10.26754/ojs_arif/a.rif.2026213025</a>
-      </p>
-    </div>
+    <NewsCard
+      lang="es"
+      doi="10.26754/ojs_arif/a.rif.2026213025"
+      title="Lógica normativa y tensiones implícitas en códigos deontológicos: formalización mediante lógica deóntica estándar y lógica input/output"
+      titleLang="es"
+      journal="Análisis. Revista de investigación filosófica"
+      volume="13"
+      issue="2"
+      pages="175–196"
+      year="2026"
+      authors="Cazorla Fernández, V."
+    />
 
     <p><a href="/deontologia/">Ver todas las publicaciones de deontología</a></p>
+
+    <p class="contact-line">
+      ¿Quieres ponerte en contacto? Escribe a <ObfuscatedEmail address="contacto@victorcazorla.com" />.
+    </p>
   </section>
 
   <ChatWidget slot="overlay" lang="es" />
